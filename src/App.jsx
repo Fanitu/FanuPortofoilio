@@ -19,7 +19,6 @@ function App() {
     };
     window.addEventListener('scroll', handleScroll);
 
-    // Intersection Observer for animations
     observerRef.current = new IntersectionObserver(
       (entries) => {
         entries.forEach(entry => {
@@ -278,7 +277,6 @@ ${formData.message}
         </div>
       </nav>
 
-      {/* Hero Section */}
       <section id="hero" className="hero">
         <div className="hero-background">
           <div className="gradient-orb orb-1"></div>
@@ -363,8 +361,6 @@ ${formData.message}
           </div>
         </div>
       </section>
-
-      {/* About Section */}
       <section id="about" className="about">
         <div className="container">
           <div className="section-header fade-up">
@@ -449,7 +445,7 @@ ${formData.message}
         </div>
       </section>
 
-      {/* Projects Section */}
+    
       <section id="projects" className="projects">
         <div className="container">
           <div className="section-header fade-up">
@@ -531,7 +527,6 @@ ${formData.message}
         </div>
       </section>
 
-      {/* Skills Section */}
       <section id="skills" className="skills">
         <div className="container">
           <div className="section-header fade-up">
@@ -578,7 +573,6 @@ ${formData.message}
         </div>
       </section>
 
-      {/* Testimonials Section */}
       <section className="testimonials">
         <div className="container">
           <div className="section-header fade-up">
@@ -607,7 +601,6 @@ ${formData.message}
         </div>
       </section>
 
-      {/* Contact Section */}
       <section id="contact" className="contact">
         <div className="container">
           <div className="contact-wrapper fade-up">
@@ -710,7 +703,6 @@ ${formData.message}
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="footer">
         <div className="container">
           <div className="footer-content">
