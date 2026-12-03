@@ -17,7 +17,6 @@ function ChatBot() {
   const [isMobile, setIsMobile] = useState(false);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
-  // Detect mobile and keyboard
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
@@ -26,14 +25,12 @@ function ChatBot() {
     checkMobile();
     window.addEventListener('resize', checkMobile);
 
-    // Track visual viewport for keyboard detection
     if (window.visualViewport) {
       const handleViewportResize = () => {
         const currentHeight = window.innerHeight;
         const viewportHeight = window.visualViewport.height;
         const keyboardDiff = currentHeight - viewportHeight;
         
-        // Only track if difference is significant (keyboard is open)
         if (keyboardDiff > 150) {
           setKeyboardHeight(keyboardDiff);
         } else {
@@ -74,8 +71,6 @@ function ChatBot() {
       }, 300);
     }
   }, [isOpen, isMobile]);
-
-  // Lock body scroll when chat is open on mobile
   useEffect(() => {
     if (isOpen && isMobile) {
       const scrollY = window.scrollY;
@@ -159,7 +154,6 @@ RULES:
     setInput('');
     setIsLoading(true);
 
-    // Keep focus on input after sending
     if (inputRef.current) {
       inputRef.current.focus();
     }
@@ -230,10 +224,10 @@ RULES:
 
   return (
     <div className={`chatbot-widget ${isOpen ? 'open' : ''} ${isMobile ? 'mobile' : 'desktop'}`}>
-      {/* Chat Window */}
+     
       {isOpen && (
         <div className="chatbot-window" style={chatWindowStyle}>
-          {/* Header */}
+         
           <div className="chatbot-header">
             <div className="chatbot-header-info">
               <div className="chatbot-avatar">
@@ -252,7 +246,7 @@ RULES:
             </button>
           </div>
 
-          {/* Messages */}
+         
           <div className="chatbot-messages" ref={messagesContainerRef}>
             {messages.map((msg, index) => (
               <div key={index} className={`message ${msg.role === 'user' ? 'user' : 'ai'}`}>
@@ -283,7 +277,7 @@ RULES:
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input */}
+          
           <div className="chatbot-input-area">
             <input
               ref={inputRef}
@@ -310,7 +304,7 @@ RULES:
         </div>
       )}
 
-      {/* Toggle Button */}
+      
       <button 
         className="chatbot-toggle-btn"
         onClick={openChat}
